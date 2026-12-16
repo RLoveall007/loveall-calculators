@@ -1,0 +1,15 @@
+{
+  "source": "Mortgage News Daily",
+  "sourceUrl": "https://www.mortgagenewsdaily.com/mortgage-rates",
+  "asOf": "2026-12-15",
+  "asOfDisplay": "12/15/26",
+  "fetchedAt": "2026-12-15T20:37:40.113Z",
+  "rates": {
+    "30yrFixed": 7.24,
+    "15yrFixed": 6.86,
+    "30yrJumbo": 7.4,
+    "arm": 6.62,
+    "30yrFHA": 6.85,
+    "30yrVA": 6.86
+  }
+}

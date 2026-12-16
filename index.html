@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rick Loveall | Mortgage Tools | ETHOS Lending</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --silver: #e6e8ec; --steel: #b6bcc6; --gunmetal: #6e7480; --graphite: #2b3038; --navy: #0b1320; --blue: #1da1ff; --muted: #4b5462; color-scheme: light; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body { min-height: 100vh; display: flex; flex-direction: column; background: var(--silver); color: var(--navy); font: 16px/1.5 Montserrat, -apple-system, Arial, sans-serif; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+  .hero { background: linear-gradient(135deg, #0b1320 0%, #0b1320 50%, #2b3038 100%); border-bottom: 5px solid var(--blue); padding: 40px 20px 36px; text-align: center; }
+  .hero a { display: inline-block; line-height: 0; }
+  .logo { height: 96px; width: auto; max-width: 100%; margin-bottom: 14px; }
+  .pill { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--steel); border: 1px solid rgba(182,188,198,.3); border-radius: 20px; padding: 4px 14px; }
+  .byline { margin-top: 12px; font-size: 14px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--steel); }
+  .rule { width: 60px; height: 3px; margin: 20px auto; border-radius: 2px; background: var(--blue); }
+  .tagline { max-width: 560px; margin: 0 auto; font-size: 17px; color: var(--steel); }
+  .contacts { margin-top: 20px; font-size: 14px; }
+  .contacts a { line-height: 1.5; color: var(--steel); text-decoration: none; }
+  body.tool .pill, body.tool .rule, body.tool .tagline, body.tool .contacts { display: none; }
+  body.tool .hero { padding: 16px 20px; }
+  body.tool .logo { height: 60px; margin-bottom: 0; }
+  body.tool .byline { margin-top: 6px; font-size: 11px; }
+
+  main { flex: 1; width: 100%; max-width: 1000px; margin: 0 auto; padding: 36px 20px 44px; }
+  .label { text-align: center; font-size: 11px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gunmetal); margin-bottom: 24px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .card { display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid #c8cdd6; border-radius: 20px; box-shadow: 0 8px 32px rgba(11,19,32,.1); color: inherit; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(11,19,32,.16); }
+  .head { display: block; background: linear-gradient(135deg, #0b1320, #2b3038); padding: 26px 28px 22px; }
+  .icon { display: block; font-size: 36px; line-height: 1; margin-bottom: 12px; }
+  .name { display: block; font-size: 24px; font-weight: 900; color: var(--blue); line-height: 1.1; }
+  .sub { display: block; margin-top: 6px; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--steel); }
+  .body { display: flex; flex-direction: column; flex: 1; gap: 20px; padding: 24px 28px; }
+  .desc { font-size: 15px; color: #3b4350; flex: 1; }
+  .cta { display: block; text-align: center; border-radius: 12px; padding: 16px; font-size: 14px; font-weight: 800; letter-spacing: .5px; background: linear-gradient(135deg, #0b1320, #2b3038); color: var(--blue); }
+
+  .panel { max-width: 720px; margin: 0 auto; }
+  .back { display: inline-block; margin-bottom: 14px; font-weight: 700; color: #0a62ad; text-decoration: none; }
+  h1 { font-size: clamp(1.35rem, 5vw, 1.8rem); font-weight: 900; line-height: 1.2; margin-bottom: 16px; }
+  .fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background: #fff; border: 1px solid #c8cdd6; border-radius: 16px; padding: 16px; }
+  .fields label { display: block; font-size: .8rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  input, select { width: 100%; font: inherit; font-weight: 800; font-size: 1.15rem; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--graphite); background: #fff; color: var(--navy); }
+  input:focus, select:focus { border-color: var(--blue); }
+  .rate-note { font-size: .78rem; color: var(--muted); margin-top: 8px; }
+  .answer { margin-top: 16px; text-align: center; background: var(--navy); color: var(--steel); border-radius: 16px; border-bottom: 5px solid var(--blue); padding: 24px 16px; }
+  .answer .big { display: block; font-size: clamp(2.4rem, 11vw, 3.6rem); font-weight: 900; color: #fff; line-height: 1.15; }
+  .options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+  .option { display: flex; flex-direction: column; gap: 6px; text-align: center; background: #fff; border: 1px solid #c8cdd6; border-top: 5px solid var(--blue); border-radius: 16px; padding: 16px 12px; }
+  .option h2 { font-size: .92rem; min-height: 3em; }
+  .option .big { font-size: 1.85rem; font-weight: 900; line-height: 1.1; }
+  .option p { font-size: .83rem; color: var(--muted); }
+  .fit { margin-top: auto; border-radius: 999px; padding: 4px 8px; font-size: .78rem; font-weight: 800; background: #e4f1e7; color: #1d6a3a; }
+  .fit.no { background: #fbe6e3; color: #a3231b; }
+  .limit { text-align: center; margin-top: 12px; font-size: .88rem; font-weight: 600; }
+  .btn { display: block; text-align: center; margin-top: 16px; padding: 15px; border-radius: 12px; background: var(--blue); color: var(--navy); font-weight: 800; text-decoration: none; }
+  .more { text-align: center; margin-top: 12px; font-size: .88rem; }
+  .more a { color: #0a62ad; font-weight: 600; }
+
+  footer { background: var(--navy); border-top: 3px solid var(--blue); padding: 24px 20px; text-align: center; color: var(--steel); }
+  .footer-name { font-size: 14px; font-weight: 800; color: var(--blue); }
+  .footer-info { font-size: 12px; margin-top: 4px; }
+  .footer-disc { max-width: 720px; margin: 10px auto 0; font-size: 11px; }
+
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; gap: 18px; } .logo { height: 72px; } }
+  @media (max-width: 620px) { .fields, .options { grid-template-columns: 1fr; } .option h2 { min-height: 0; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <a href="https://www.LoanBeach.com" target="_blank" rel="noopener"><img class="logo" src="logo.png" alt="Loveall Team, ETHOS Lending. Open LoanBeach.com"></a>
+  <div><span class="pill">Complex income. Creative lending. Top-shelf service.</span></div>
+  <div class="byline">Rick Loveall &nbsp;|&nbsp; Mortgage Legend &nbsp;|&nbsp; NMLS# 485790</div>
+  <div class="rule"></div>
+  <p class="tagline">Simple mortgage calculators for buyers and sellers.</p>
+  <div class="contacts"><a href="sms:+15622541566">Text (562) 254-1566</a></div>
+</header>
+
+<main>
+  <section id="home">
+    <div class="label">Choose a Calculator</div>
+    <div class="grid">
+      <a class="card" href="#buyer">
+        <span class="head">
+          <span class="icon" aria-hidden="true">🔑</span>
+          <span class="name">Buyer Calculator</span>
+          <span class="sub">What price fits my budget?</span>
+        </span>
+        <span class="body">
+          <span class="desc">Enter the monthly payment you want and your down payment. See the home price that fits.</span>
+          <span class="cta">Launch Calculator &rarr;</span>
+        </span>
+      </a>
+      <a class="card" href="#seller">
+        <span class="head">
+          <span class="icon" aria-hidden="true">🏠</span>
+          <span class="name">Seller Calculator</span>
+          <span class="sub">What should I offer?</span>
+        </span>
+        <span class="body">
+          <span class="desc">Enter the sales price and the buyer's down payment. See three seller credits and what each one does.</span>
+          <span class="cta">Launch Calculator &rarr;</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section id="buyer" class="panel" hidden>
+    <a class="back" href="#">&larr; All calculators</a>
+    <h1>What price fits your budget?</h1>
+    <div class="fields">
+      <div><label for="b-pay">Monthly payment $</label><input id="b-pay" inputmode="numeric" value="3,000"></div>
+      <div><label for="b-down">Down payment $</label><input id="b-down" inputmode="numeric" value="50,000"></div>
+      <div><label for="b-rate">Rate %</label><input id="b-rate" inputmode="decimal"></div>
+    </div>
+    <p class="rate-note"></p>
+    <div class="answer" aria-live="polite" id="b-out"></div>
+    <a class="btn" id="b-text">Text Rick &middot; 562-254-1566</a>
+    <p class="more"><a href="home-budget/index.html">See the full breakdown</a></p>
+  </section>
+
+  <section id="seller" class="panel" hidden>
+    <a class="back" href="#">&larr; All calculators</a>
+    <h1>What should the seller offer?</h1>
+    <div class="fields">
+      <div><label for="s-price">Sales price $</label><input id="s-price" inputmode="numeric" value="750,000"></div>
+      <div><label for="s-down">Buyer's down payment</label>
+        <select id="s-down"><option value="3">3%</option><option value="5">5%</option><option value="10" selected>10%</option><option value="15">15%</option><option value="20">20%</option><option value="25">25%</option></select></div>
+      <div><label for="s-rate">Rate %</label><input id="s-rate" inputmode="decimal"></div>
+    </div>
+    <p class="rate-note"></p>
+    <div class="options" aria-live="polite" id="s-out"></div>
+    <p class="limit" id="s-limit"></p>
+    <a class="btn" id="s-text">Text Rick &middot; 562-254-1566</a>
+    <p class="more"><a id="s-more" href="seller-credit/index.html">Full breakdown and price drop comparison</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-name">Rick Loveall · Loveall Team | ETHOS Lending · NMLS# 485790</div>
+  <div class="footer-info">(562) 254-1566</div>
+  <p class="footer-disc">Estimates only. Not a loan offer, rate quote, approval, or commitment to lend. Assumes a 30-year fixed loan; property tax and insurance are estimates. Your lender makes the final call.</p>
+  <p class="footer-disc">Licensed in California, Texas &amp; Arizona. ETHOS Lending, Inc., dba “ETHOS Lending,” NMLS #1533336, an Equal Housing Lender. Licensed by the Department of Real Estate Corporation Mortgage Loan Originator Endorsement, DRE #02013430. 26391 Crown Valley Parkway, Suite 230, Mission Viejo, CA 92691.</p>
+</footer>
+
+<script src="home-budget/calc.js"></script>
+<script src="seller-credit/calc.js"></script>
+<script>
+(function () {
+  'use strict';
+  var H = window.HomeCalc, S = window.SellerCredit;
+  var $ = function (id) { return document.getElementById(id); };
+  var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+  var num = function (id) { return S.parseNumber($(id).value); };
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  var sms = function (body) { return S.buildSmsHref('562-254-1566', body, isIOS); };
+
+  function buyer() {
+    var pay = num('b-pay'), down = num('b-down'), rate = num('b-rate'), out = $('b-out');
+    $('b-text').href = sms("Hi Rick, I used your payment tool and I'd like to check it against a home I'm looking at.");
+    if (!(pay > 0 && down > 0 && rate >= 0 && rate <= 30)) { out.textContent = 'Fill in all three numbers.'; return; }
+    var r = H.solve({ down: down, rate: rate, years: 30, taxPct: 1.25, insuranceAnnual: 1800, hoaMonthly: 0, pmiPct: 0.5 }, pay);
+    if (r.status !== 'ok') { out.textContent = 'That payment is too low for this down payment. Try a higher monthly payment.'; return; }
+    out.innerHTML = 'You could shop around<span class="big">' + money(r.price) + '</span>at about ' + money(r.breakdown.total) + ' a month';
+  }
+
+  function option(title, total, line, ok) {
+    return '<div class="option"><h2>' + title + '</h2><span class="big">' + money(total) + '</span><p>' + line + '</p>' +
+      '<span class="fit' + (ok ? '">&#10003; Within the limit' : ' no">&#10007; Over the limit') + '</span></div>';
+  }
+
+  function seller() {
+    var price = num('s-price'), down = Number($('s-down').value), rate = num('s-rate'), out = $('s-out');
+    $('s-more').href = 'seller-credit/index.html?price=' + (price || '') + '&down=' + down + '&rate=' + (rate || '');
+    $('s-text').href = sms('Hi Rick, I want to run a seller credit on a listing' + (price > 0 ? ' priced at ' + money(price) : '') + '.');
+    if (!(price > 0 && rate >= 0 && rate <= 30)) { out.textContent = 'Fill in the price and rate.'; $('s-limit').textContent = ''; return; }
+    var a = S.settings();
+    // Show the biggest version of each option that stays within the seller's limit.
+    var temps = S.TEMP_BUYDOWNS.map(function (t) { return S.tempBuydown(price, down, rate, t, a); });
+    var temp = temps.filter(function (t) { return t.guard.ok; })[0] || temps[temps.length - 1];
+    var perms = S.PERM_TIERS.map(function (t) { return S.permBuydown(price, down, rate, t, a); }).reverse();
+    var perm = perms.filter(function (p) { return p.guard.ok; })[0] || perms[perms.length - 1];
+    var flat = S.flatCredit(price, down, a);
+    var cap = S.concessionCap(price, down, a);
+    out.innerHTML =
+      option(temp.label + ' temporary buydown', temp.guard.total, 'Buyer saves ' + money(temp.path[0].saving) + ' a month in year 1', temp.guard.ok) +
+      option('Lower rate for the whole loan', perm.guard.total, 'Buyer saves ' + money(perm.savings) + ' a month', perm.guard.ok) +
+      option('Closing costs only', flat.total, 'Covers the buyer\'s basic closing costs and prepaids', flat.ok);
+    $('s-limit').textContent = 'Each amount is the total credit, closing costs included. With ' + down + '% down, a seller can credit up to ' + money(cap.dollars) + ' (' + cap.pct + '%).';
+  }
+
+  function show() {
+    var view = location.hash === '#buyer' ? 'buyer' : location.hash === '#seller' ? 'seller' : 'home';
+    ['home', 'buyer', 'seller'].forEach(function (id) { $(id).hidden = id !== view; });
+    document.body.classList.toggle('tool', view !== 'home');
+    window.scrollTo(0, 0);
+  }
+
+  function render() { buyer(); seller(); }
+  function setNote(text) { document.querySelectorAll('.rate-note').forEach(function (n) { n.textContent = text; }); }
+
+  document.querySelectorAll('input, select').forEach(function (el) { el.addEventListener('input', render); });
+  window.addEventListener('hashchange', show);
+  show();
+  render();
+
+  fetch('seller-credit/rates.json?t=' + Date.now())
+    .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+    .then(function (d) {
+      var rate = d.rates['30yrFixed'];
+      var age = S.rateAgeDays(d.asOf, new Date().toLocaleDateString('en-CA'));
+      $('b-rate').value = $('s-rate').value = rate.toFixed(2);
+      setNote('Mortgage News Daily 30-year fixed average as of ' + d.asOfDisplay + (age > 3 ? '. This may be out of date.' : '. Not a rate quote.'));
+      render();
+    })
+    .catch(function () { setNote('Today\'s rate did not load. Type a rate from your lender.'); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Loveall Seller Credit Calculator</title>
+<meta name="description" content="Show sellers what a credit can do: a temporary buydown, a permanent rate buydown, or a flat closing cost credit. For agents.">
+<meta property="og:title" content="The Loveall Seller Credit Calculator">
+<meta property="og:description" content="Show sellers what a credit can do: a temporary buydown, a permanent rate buydown, or a flat closing cost credit. For agents.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the calculator</a>
+
+<header class="brandbar">
+  <div class="brandbar-in">
+    <a class="brand" href="https://www.LoanBeach.com" target="_blank" rel="noopener" aria-label="The Loveall Team, Rick Loveall, NMLS 485790. Open LoanBeach.com">
+      <img src="./assets/logo.webp" alt="" width="145" height="56">
+      <span class="brand-text">
+        <strong>Rick Loveall</strong>
+        <span><span class="team">The Loveall Team &middot; </span>NMLS #485790</span>
+      </span>
+    </a>
+    <a class="btn btn-blue" data-text-me href="#contact">Text Me</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="pill">For agents &middot; a conversation tool, not a quote</p>
+    <h1>What does your seller need to offer?</h1>
+    <p class="lede">Show sellers what a credit can do for their buyer: a temporary buydown, a permanent rate buydown, or a flat credit for closing costs. Then see how a credit stacks up against dropping the price.</p>
+    <p class="lender-note"><strong>Your lender makes the final call.</strong> These are planning estimates for agent-to-seller conversations. Rates move daily and every loan is underwritten on its own.</p>
+    <div class="listing-card" id="listing-card" hidden></div>
+  </div>
+</section>
+
+<main id="main" class="wrap">
+
+  <section class="panel" aria-labelledby="h-numbers">
+    <h2 id="h-numbers"><span class="step">Start here</span>Your numbers</h2>
+    <div class="inputs">
+      <div class="field">
+        <label for="price">Sales price</label>
+        <div class="money"><span aria-hidden="true">$</span><input id="price" inputmode="numeric" autocomplete="off" value="750,000"></div>
+      </div>
+      <div class="field">
+        <label for="rate">Interest rate (30-year fixed)</label>
+        <div class="money pct"><input id="rate" inputmode="decimal" autocomplete="off" value="7.27"><span aria-hidden="true">%</span></div>
+        <p class="hint" id="rate-note">Loading today's rate...</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label" id="down-label">Buyer's down payment <em>(buydowns are priced on the loan amount, not the price)</em></span>
+      <div class="chips" role="group" aria-labelledby="down-label" id="down-chips">
+        <span class="chips-inner" id="down-btns"></span>
+        <span class="money pct other-down"><input id="down-other" inputmode="decimal" aria-label="Other down payment percent, 3 to 50" placeholder="Other"><span aria-hidden="true">%</span></span>
+      </div>
+    </div>
+
+    <dl class="readouts" aria-live="polite">
+      <div><dt>Loan amount</dt><dd id="out-loan">-</dd></div>
+      <div><dt>Basic closing costs &amp; prepaids <span class="mini" id="closing-pct-label">(1.9%)</span></dt><dd id="out-base">-</dd></div>
+      <div class="cap"><dt>Most a seller can credit <span class="mini" id="cap-pct-label"></span></dt><dd id="out-cap">-</dd></div>
+    </dl>
+    <p class="hint" id="cap-note"></p>
+
+    <details class="assume">
+      <summary>Change the assumptions</summary>
+      <div class="inputs three">
+        <div class="field"><label for="a-closing">Closing costs &amp; prepaids, % of price</label>
+          <div class="money pct"><input id="a-closing" inputmode="decimal" value="1.9"><span aria-hidden="true">%</span></div></div>
+        <div class="field"><label for="a-tax">Property tax per year, % of price</label>
+          <div class="money pct"><input id="a-tax" inputmode="decimal" value="1.25"><span aria-hidden="true">%</span></div></div>
+        <div class="field"><label for="a-ins">Insurance per year, % of price</label>
+          <div class="money pct"><input id="a-ins" inputmode="decimal" value="0.35"><span aria-hidden="true">%</span></div></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="overview" aria-labelledby="h-three">
+    <h2 id="h-three">Three ways to use a seller credit</h2>
+    <p class="quiet">Every option is shown the same way: the credit for the option, plus the basic closing costs and prepaids, equals the total credit the seller must offer.</p>
+    <ol class="three" id="three"></ol>
+  </section>
+
+  <section class="panel opt" id="opt1" aria-labelledby="h-opt1">
+    <h2 id="h-opt1"><span class="num">1</span>Credit for a temporary buydown</h2>
+    <p class="quiet">The seller's credit pays down the buyer's rate for the first years. The payment steps up each year until it reaches the full note rate.</p>
+    <div class="seg" role="group" aria-label="Temporary buydown type" id="temp-seg"></div>
+    <p class="hint" id="temp-explain"></p>
+    <div id="temp-math"></div>
+    <h3 class="path-title">Payment path <span>(estimated monthly payment, taxes and insurance included)</span></h3>
+    <div class="table-scroll"><table class="path" id="temp-path"></table></div>
+  </section>
+
+  <section class="panel opt" id="opt2" aria-labelledby="h-opt2">
+    <h2 id="h-opt2"><span class="num">2</span>Credit to buy the rate down permanently</h2>
+    <p class="quiet">The seller's credit buys discount points, which lower the buyer's rate for the life of the loan. Points are priced as a percent of the <strong>loan amount</strong>.</p>
+    <div class="tiers" id="perm"></div>
+    <p class="hint">Breakeven is how many months of payment savings it takes to earn back the cost of the points, if the buyer had paid for them. Estimated payments exclude mortgage insurance and HOA dues.</p>
+  </section>
+
+  <section class="panel opt" id="opt3" aria-labelledby="h-opt3">
+    <h2 id="h-opt3"><span class="num">3</span>Flat credit for closing costs &amp; prepaids</h2>
+    <p class="quiet">The simplest credit: the seller covers the buyer's basic closing costs and prepaids and nothing else.</p>
+    <div id="flat"></div>
+  </section>
+
+  <section class="panel" id="vs" aria-labelledby="h-vs">
+    <h2 id="h-vs"><span class="step">The big conversation</span>Price drop vs. seller credit</h2>
+    <p class="quiet">The same dollars cost the seller about the same either way. Here is what each one does for the buyer's monthly payment.</p>
+    <div class="field inline">
+      <label for="vs-amount">Seller gives up</label>
+      <div class="money"><span aria-hidden="true">$</span><input id="vs-amount" inputmode="numeric" autocomplete="off" value="10,000"></div>
+      <div class="chips small" id="vs-chips" role="group" aria-label="Quick amounts"></div>
+    </div>
+    <div id="vs-out" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-assume">
+    <h2 id="h-assume">Assumptions &amp; guardrails</h2>
+    <ul class="assumptions" id="assumptions"></ul>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact">Have a listing you want to run?</h2>
+    <p>Text me the address and the price. I'll confirm the numbers with real pricing and help you set up the credit.</p>
+    <a class="btn btn-blue big" data-text-me href="#contact">Text Me &middot; 562-254-1566</a>
+    <p class="hint on-dark" id="contact-note" role="status" hidden></p>
+    <p class="who">Rick Loveall &middot; The Loveall Team &middot; NMLS #485790</p>
+  </section>
+
+  <section class="panel share" aria-labelledby="h-share">
+    <h2 id="h-share">Make a page for a listing</h2>
+    <p class="quiet">Fill this in and copy the link. Anyone who opens it sees this calculator set up for that address and price.</p>
+    <div class="inputs three">
+      <div class="field"><label for="s-address">Property address</label><input class="plain" id="s-address" autocomplete="off" placeholder="123 Main St, Long Beach, CA"></div>
+      <div class="field"><label for="s-price">List price</label><div class="money"><span aria-hidden="true">$</span><input id="s-price" inputmode="numeric" autocomplete="off" placeholder="925,000"></div></div>
+      <div class="field"><label for="s-agent">Listing agent (optional)</label><input class="plain" id="s-agent" autocomplete="off" placeholder="Jane Smith"></div>
+    </div>
+    <div class="share-row">
+      <input class="plain link" id="s-link" readonly aria-label="Link for this listing" value="">
+      <button type="button" class="btn btn-navy" id="s-copy">Copy link</button>
+      <button type="button" class="btn btn-line" id="print-btn">Print or save as PDF</button>
+    </div>
+    <p class="hint" id="s-note" role="status"></p>
+  </section>
+</main>
+
+<footer class="legal">
+  <div class="wrap">
+    <p><strong>For agent use. Estimates only.</strong> This is not a loan offer, rate quote, rate lock, or commitment to lend. Seller concession limits, buydown rules and pricing vary by loan program, occupancy and lender. Your lender makes the final determination.</p>
+    <p>Rates are the Mortgage News Daily 30-year fixed index (<a id="mnd-link" href="https://www.mortgagenewsdaily.com/mortgage-rates" target="_blank" rel="noopener">mortgagenewsdaily.com</a>), updated each business day. The index is a market average and is not a rate quote.</p>
+    <p>Rick Loveall, NMLS #485790. Licensed in California, Texas &amp; Arizona.</p>
+    <p>ETHOS Lending, Inc., dba “ETHOS Lending,” NMLS #1533336, an Equal Housing Lender. Licensed by the Department of Real Estate Corporation Mortgage Loan Originator Endorsement, DRE #02013430.</p>
+    <p>26391 Crown Valley Parkway, Suite 230, Mission Viejo, CA 92691 · (949) 720-1616 · Toll-free (855) 601-5949</p>
+    <p>This site is for educational purposes only. All loans are subject to credit, income, property, and underwriting approval. Programs and guidelines are subject to change.</p>
+    <p>© ETHOS Lending, Inc. 2024–2026. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<div class="sticky-cta"><a class="btn btn-blue" data-text-me href="#contact">Text Me &middot; 562-254-1566</a></div>
+
+<script>window.SC_CONFIG = {"name":"Rick Loveall","team":"The Loveall Team","nmls":"485790","phone":"562-254-1566","website":"https://www.LoanBeach.com","baseUrl":"https://rloveall007.github.io/loveall-calculators/seller-credit","root":"."}; window.SC_LISTING = {};</script>
+<script src="./calc.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

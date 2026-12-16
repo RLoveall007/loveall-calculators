@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Home Price Fits Your Monthly Budget?</title>
+<meta name="description" content="Start with the payment you want. See what that could mean for your home search.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #eef2f7;
+    --surface: #ffffff;
+    --ink: #0b1320;
+    --muted: #58616e;
+    --line: #cdd3db;
+    --accent: #0b6bbd;
+    --accent-ink: #ffffff;
+    --accent-soft: #e1eefb;
+    --brand-bar: #0b1320;
+    --flag-bg: #fff4de;
+    --flag-ink: #6b4300;
+    --flag-line: #f0d9a8;
+    --err: #b3261e;
+    --err-bg: #fdecea;
+    --focus: #1c6fe0;
+    --shadow: 0 1px 2px rgba(11, 19, 32, .06), 0 4px 16px rgba(11, 19, 32, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1320;
+      --surface: #121c2d;
+      --ink: #e6e8ec;
+      --muted: #b6bcc6;
+      --line: #26344a;
+      --accent: #1da1ff;
+      --accent-ink: #06121f;
+      --accent-soft: #12304a;
+      --brand-bar: #070d17;
+      --flag-bg: #2f2512;
+      --flag-ink: #f3d9a0;
+      --flag-line: #5a4519;
+      --err: #ff8a80;
+      --err-bg: #3a1c1a;
+      --focus: #7ab0ff;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.5 Montserrat, "Avenir Next", Arial, Helvetica, sans-serif;
+  }
+  .brandbar { background: var(--brand-bar); }
+  .brandbar-in { max-width: 760px; margin: 0 auto; padding: 10px 16px; }
+  .brandbar img { display: block; height: 46px; width: auto; max-width: 100%; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 16px 56px; }
+  h1 { font-size: clamp(1.5rem, 5.6vw, 2.1rem); line-height: 1.18; font-weight: 800; margin: 0 0 8px; letter-spacing: -.01em; }
+  h2 { font-size: 1.25rem; margin: 0 0 6px; }
+  .sub { font-size: 1.1rem; margin: 0 0 4px; }
+  .quiet { color: var(--muted); font-size: .95rem; margin: 0; }
+  .flag {
+    margin: 18px 0 0;
+    padding: 10px 14px;
+    background: var(--flag-bg);
+    color: var(--flag-ink);
+    border: 1px solid var(--flag-line);
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: .95rem;
+  }
+  .panel {
+    margin-top: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 20px 18px;
+  }
+  .field { margin-bottom: 20px; }
+  .field:last-child { margin-bottom: 0; }
+  label, .label { display: block; font-weight: 650; margin-bottom: 4px; }
+  .helper { color: var(--muted); font-size: .9rem; margin: 0 0 8px; }
+  .control { display: flex; align-items: stretch; }
+  .control .affix {
+    display: flex; align-items: center; padding: 0 12px;
+    background: var(--accent-soft); color: var(--accent);
+    border: 1px solid var(--line); font-weight: 700;
+  }
+  .control .pre { border-right: 0; border-radius: 10px 0 0 10px; }
+  .control .suf { border-left: 0; border-radius: 0 10px 10px 0; }
+  input[type="text"], select {
+    width: 100%; min-height: 48px; padding: 8px 12px;
+    font: inherit; font-size: 1rem; color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--muted);
+    border-radius: 10px;
+  }
+  .control .pre + input { border-radius: 0 10px 10px 0; }
+  .control input:has(+ .suf) { border-radius: 10px 0 0 10px; }
+  input[aria-invalid="true"] { border-color: var(--err); box-shadow: 0 0 0 1px var(--err); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .err { color: var(--err); font-size: .9rem; font-weight: 600; margin: 6px 0 0; min-height: 0; }
+  .err:empty { display: none; }
+
+  details > summary {
+    cursor: pointer; font-weight: 650; min-height: 44px;
+    display: flex; align-items: center; gap: 8px; list-style: none;
+  }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::before {
+    content: ""; width: 8px; height: 8px; flex: none;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg); transition: transform .15s;
+  }
+  details[open] > summary::before { transform: rotate(45deg); }
+  .adjust { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 6px; }
+  .adjust-grid { display: grid; gap: 18px; grid-template-columns: 1fr; padding: 10px 0 4px; }
+  .adjust-grid .field { margin: 0; }
+  .fine { color: var(--muted); font-size: .88rem; margin: 14px 0 0; }
+
+  .cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); margin-top: 16px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    box-shadow: var(--shadow); padding: 18px; display: flex; flex-direction: column;
+  }
+  .kicker { font-size: .78rem; font-weight: 800; letter-spacing: .08em; color: var(--accent); margin: 0 0 2px; }
+  .card-sub { color: var(--muted); font-size: .9rem; margin: 0 0 10px; }
+  .price-label { color: var(--muted); font-size: .9rem; margin: 6px 0 0; }
+  .price { font-size: clamp(2rem, 9vw, 2.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; margin: 2px 0 14px; font-variant-numeric: tabular-nums; }
+  .facts { margin: 0; display: grid; gap: 8px; }
+  .facts > div { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
+  .card .breakdown { margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 7px 0; border-top: 1px solid var(--line); font-weight: 400; }
+  td { text-align: right; }
+  tr.total th, tr.total td { font-weight: 800; border-top: 2px solid var(--ink); }
+  .pmi-note { color: var(--muted); font-size: .88rem; margin: 8px 0 0; }
+  .card-msg { margin: 10px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--err-bg); }
+  .card-msg.wait { background: var(--accent-soft); color: var(--ink); }
+  .card [data-show] { display: none; }
+  .card[data-state="ok"] [data-show="ok"] { display: block; }
+  .card[data-state="msg"] [data-show="msg"],
+  .card[data-state="wait"] [data-show="wait"] { display: block; }
+  .card[data-state="ok"] [data-show="ok"].facts { display: grid; }
+  .explain { margin: 14px 2px 0; font-weight: 600; }
+
+  .summary { margin-top: 14px; font-size: .92rem; color: var(--muted); }
+  .summary strong { color: var(--ink); }
+  .summary ul { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+  .summary li { background: var(--accent-soft); color: var(--ink); border-radius: 999px; padding: 3px 10px; }
+
+  .nudge-row { display: grid; gap: 10px; grid-template-columns: 1fr; margin-top: 12px; }
+  button, .btn {
+    font: inherit; font-weight: 700; min-height: 48px; padding: 10px 16px;
+    border-radius: 12px; border: 2px solid var(--accent); cursor: pointer;
+    background: var(--surface); color: var(--accent); text-align: center;
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+  }
+  button:hover:not(:disabled), .btn:hover { background: var(--accent-soft); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); letter-spacing: .04em; width: 100%; font-size: 1.05rem; }
+  .btn.primary:hover { filter: brightness(1.08); background: var(--accent); }
+  .undo-line { display: flex; align-items: center; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+  .undo-line:has(p:empty):has(#btn-undo[hidden]) { display: none; }
+  .undo-line p { margin: 0; }
+  .link-btn { min-height: 44px; border: 0; background: none; text-decoration: underline; padding: 0 6px; }
+  .link-btn:hover:not(:disabled) { background: none; }
+
+  .contact h2 { font-size: 1.4rem; }
+  .contact p { margin: 0 0 14px; }
+  .contact .alt { margin: 12px 0 0; font-size: .95rem; color: var(--muted); }
+  .contact .alt a { color: var(--accent); font-weight: 650; }
+  .contact-note { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--accent-soft); font-size: .95rem; }
+  .contact-note button { min-height: 40px; margin-top: 8px; }
+  .legal { color: var(--muted); font-size: .8rem; line-height: 1.55; margin: 26px 2px 0; padding-top: 16px; border-top: 1px solid var(--line); }
+  .legal p { margin: 0 0 10px; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  [hidden] { display: none !important; }
+
+  @media (min-width: 640px) {
+    .wrap { padding-top: 44px; }
+    .panel { padding: 24px 26px; }
+    .adjust-grid { grid-template-columns: 1fr 1fr; }
+    .nudge-row { grid-template-columns: 1fr 1fr; }
+    .btn.primary { width: auto; min-width: 260px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="brandbar"><div class="brandbar-in"><a href="https://www.loanbeach.com" aria-label="Loveall Team, Ethos Lending, home page"><img src="https://www.loanbeach.com/loveall-team-logo.png" alt="Loveall Team, Ethos Lending" width="2019" height="779"></a></div></div>
+<main class="wrap">
+  <header>
+    <h1>What Home Price Fits Your Monthly Budget?</h1>
+    <p class="sub">Start with the payment you want. See what that could mean for your home search.</p>
+    <p class="quiet">No login or contact information is required to see results.</p>
+  </header>
+
+  <p class="flag" id="exampleFlag">Illustrative example figures—adjust for your situation.</p>
+
+  <form class="panel" id="inputs" novalidate autocomplete="off" aria-label="Your numbers">
+    <div class="field">
+      <label for="target">What monthly payment would you like to stay within?</label>
+      <p class="helper" id="target-help">Includes the mortgage payment, estimated taxes, insurance, PMI, and HOA. Budget separately for utilities and maintenance.</p>
+      <div class="control"><span class="affix pre" aria-hidden="true">$</span><input id="target" type="text" inputmode="decimal" aria-describedby="target-help target-err"></div>
+      <p class="err" id="target-err" aria-live="polite"></p>
+    </div>
+
+    <div class="field">
+      <label for="down">How much do you plan to put down?</label>
+      <p class="helper" id="down-help">Down payment only—not your total savings. Keep closing costs and emergency savings separate.</p>
+      <div class="control"><span class="affix pre" aria-hidden="true">$</span><input id="down" type="text" inputmode="decimal" aria-describedby="down-help down-err"></div>
+      <p class="err" id="down-err" aria-live="polite"></p>
+    </div>
+
+    <div class="field">
+      <label for="rate">Estimated annual interest rate</label>
+      <p class="helper" id="rate-help">Use a lender quote if you have one. The example below is not a current rate quote.</p>
+      <div class="control"><input id="rate" type="text" inputmode="decimal" aria-describedby="rate-help rate-err"><span class="affix suf" aria-hidden="true">%</span></div>
+      <p class="err" id="rate-err" aria-live="polite"></p>
+    </div>
+
+    <details class="adjust" id="adjust">
+      <summary>Adjust taxes, insurance &amp; loan details</summary>
+      <div class="adjust-grid">
+        <div class="field">
+          <label for="term">Loan term</label>
+          <select id="term">
+            <option value="30">30 years</option>
+            <option value="20">20 years</option>
+            <option value="15">15 years</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tax">Annual property tax</label>
+          <p class="helper" id="tax-help">Percent of purchase price. Starts at 1.25% as a Southern California planning assumption.</p>
+          <div class="control"><input id="tax" type="text" inputmode="decimal" aria-describedby="tax-help tax-err"><span class="affix suf" aria-hidden="true">%</span></div>
+          <p class="err" id="tax-err" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="ins">Annual homeowners insurance</label>
+          <p class="helper" id="ins-help">Dollars per year.</p>
+          <div class="control"><span class="affix pre" aria-hidden="true">$</span><input id="ins" type="text" inputmode="decimal" aria-describedby="ins-help ins-err"></div>
+          <p class="err" id="ins-err" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="hoa">Monthly HOA dues</label>
+          <p class="helper" id="hoa-help">Dollars per month. Enter 0 if none.</p>
+          <div class="control"><span class="affix pre" aria-hidden="true">$</span><input id="hoa" type="text" inputmode="decimal" aria-describedby="hoa-help hoa-err"></div>
+          <p class="err" id="hoa-err" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="pmi">Annual PMI rate</label>
+          <p class="helper" id="pmi-help">Percent of loan amount. Applies only when the down payment is below 20%.</p>
+          <div class="control"><input id="pmi" type="text" inputmode="decimal" aria-describedby="pmi-help pmi-err"><span class="affix suf" aria-hidden="true">%</span></div>
+          <p class="err" id="pmi-err" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="fine">The property-tax percentage is a planning approximation. Actual taxes and insurance depend on the property. Insurance and HOA stay fixed dollar assumptions across both scenarios unless you edit them.</p>
+    </details>
+  </form>
+
+  <section aria-label="Results">
+    <div class="cards" id="cards">
+      <article class="card" id="card-a" data-state="wait" aria-labelledby="card-a-kicker">
+        <p class="kicker" id="card-a-kicker">AT YOUR MONTHLY TARGET</p>
+        <p class="card-sub" data-f="sub" data-show="ok"></p>
+        <p class="price-label" data-show="ok">Estimated price at this payment</p>
+        <p class="price" data-f="price" data-show="ok"></p>
+        <dl class="facts" data-show="ok">
+          <div><dt>Estimated monthly payment</dt><dd data-f="payment"></dd></div>
+          <div><dt>Down payment</dt><dd data-f="down"></dd></div>
+          <div><dt>Loan amount</dt><dd data-f="loan"></dd></div>
+        </dl>
+        <details class="breakdown" data-show="ok">
+          <summary>Monthly payment breakdown</summary>
+          <table>
+            <tbody>
+              <tr><th scope="row">Principal and interest</th><td data-f="pi"></td></tr>
+              <tr><th scope="row">Property taxes</th><td data-f="tax"></td></tr>
+              <tr><th scope="row">Homeowners insurance</th><td data-f="insurance"></td></tr>
+              <tr><th scope="row">PMI</th><td data-f="pmi"></td></tr>
+              <tr><th scope="row">HOA</th><td data-f="hoa"></td></tr>
+              <tr class="total"><th scope="row">Total estimated monthly payment</th><td data-f="total"></td></tr>
+            </tbody>
+          </table>
+          <p class="pmi-note" data-f="pminote"></p>
+        </details>
+        <p class="card-msg" data-f="msg" data-show="msg"></p>
+        <p class="card-msg wait" data-f="wait" data-show="wait"></p>
+      </article>
+
+      <article class="card" id="card-b" data-state="wait" aria-labelledby="card-b-kicker">
+        <p class="kicker" id="card-b-kicker">WITH $250 MORE LEFT EACH MONTH</p>
+        <p class="card-sub" data-f="sub" data-show="ok"></p>
+        <p class="price-label" data-show="ok">Estimated price at this payment</p>
+        <p class="price" data-f="price" data-show="ok"></p>
+        <dl class="facts" data-show="ok">
+          <div><dt>Estimated monthly payment</dt><dd data-f="payment"></dd></div>
+          <div><dt>Down payment</dt><dd data-f="down"></dd></div>
+          <div><dt>Loan amount</dt><dd data-f="loan"></dd></div>
+        </dl>
+        <details class="breakdown" data-show="ok">
+          <summary>Monthly payment breakdown</summary>
+          <table>
+            <tbody>
+              <tr><th scope="row">Principal and interest</th><td data-f="pi"></td></tr>
+              <tr><th scope="row">Property taxes</th><td data-f="tax"></td></tr>
+              <tr><th scope="row">Homeowners insurance</th><td data-f="insurance"></td></tr>
+              <tr><th scope="row">PMI</th><td data-f="pmi"></td></tr>
+              <tr><th scope="row">HOA</th><td data-f="hoa"></td></tr>
+              <tr class="total"><th scope="row">Total estimated monthly payment</th><td data-f="total"></td></tr>
+            </tbody>
+          </table>
+          <p class="pmi-note" data-f="pminote"></p>
+        </details>
+        <p class="card-msg" data-f="msg" data-show="msg"></p>
+        <p class="card-msg wait" data-f="wait" data-show="wait"></p>
+      </article>
+    </div>
+
+    <p class="explain">These are two different home-price scenarios based on your budget—not two payments for the same home.</p>
+    <p class="sr-only" id="live" aria-live="polite"></p>
+
+    <div class="summary" id="summary" aria-label="Assumptions used">
+      <strong>Assumptions used</strong>
+      <ul id="summary-list"></ul>
+      <p class="fine" style="margin-top:8px">Conventional fixed-rate loan only. This tool does not assess income, debts, credit, program requirements, or loan limits.</p>
+    </div>
+
+    <div class="panel" id="nudges">
+      <h2>See what changes</h2>
+      <div class="nudge-row">
+        <button type="button" id="btn-down">Add $10,000 to my down payment</button>
+        <button type="button" id="btn-target">Increase my monthly target by $250</button>
+      </div>
+      <div class="undo-line">
+        <p id="nudge-status" aria-live="polite"></p>
+        <button type="button" class="link-btn" id="btn-undo" hidden>Undo</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel contact" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Want to check this against a home you’re looking at?</h2>
+    <p>Send me the listing. I’ll help you figure out what the payment could look like for that home.</p>
+    <a class="btn primary" id="text-home" href="#contact">TEXT ME A HOME</a>
+    <p class="alt">No specific home yet? <a id="text-question" href="#contact">Text me your question.</a></p>
+    <div class="contact-note" id="contact-note" role="status" hidden></div>
+  </section>
+
+  <footer class="legal">
+    <p>Estimates only. Not a loan offer, rate quote, or commitment to lend. Actual payments depend on the property, lender, and loan terms.</p>
+    <p>Rick Loveall, NMLS #485790. Licensed in California, Texas &amp; Arizona.</p>
+    <p>ETHOS Lending, Inc., dba “ETHOS Lending,” NMLS #1533336, an Equal Housing Lender. Licensed by the Department of Real Estate Corporation Mortgage Loan Originator Endorsement, DRE #02013430.</p>
+    <p>26391 Crown Valley Parkway, Suite 230, Mission Viejo, CA 92691 · (949) 720-1616 · Toll-free (855) 601-5949</p>
+    <p>This site is for educational purposes only. All loans are subject to credit, income, property, and underwriting approval. Programs and guidelines are subject to change.</p>
+    <p>© ETHOS Lending, Inc. 2024–2026. All Rights Reserved.</p>
+  </footer>
+</main>
+
+<script src="config.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
