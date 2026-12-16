@@ -313,5 +313,52 @@
 
   KEYS.forEach(function (k) { el[k].value = DEMO_TEXT[k]; });
   el.term.value = DEMO.term;
+
+  // Numbers carried over from the front page: #pay=3000&down=50000&rate=7.24
+  // A hash, not a query string, so they are never sent to the server.
+  var passed = new URLSearchParams(location.hash.slice(1));
+  var carried = {};
+  [['pay', 'target'], ['down', 'down'], ['rate', 'rate']].forEach(function (pair) {
+    var p = Calc.parseNumber(passed.get(pair[0]) || '');
+    var f = FIELDS[pair[1]];
+    if (p.kind !== 'ok' || p.value > f.max || (f.positive && p.value <= 0)) return;
+    el[pair[1]].value = f.money ? plain.format(p.value) : p.value.toFixed(2);
+    carried[pair[1]] = p.value;
+  });
   update();
+
+  /* ---------- today's rate ---------- */
+
+  var rateHelp = document.getElementById('rate-help');
+  var rateEdited = 'rate' in carried;
+  var today = null;
+
+  // Fills today's rate for the chosen term, unless the visitor brought or typed their own.
+  function applyTodayRate() {
+    if (!today) return;
+    var years = el.term.value === '15' ? '15' : '30'; // no 20-year average is published
+    var rate = today.rates[years + 'yrFixed'];
+    if (typeof rate !== 'number') return;
+    if (!rateEdited) el.rate.value = rate.toFixed(2);
+    var p = Calc.parseNumber(el.rate.value);
+    var age = (Date.now() - new Date(today.asOf + 'T00:00:00').getTime()) / 864e5;
+    rateHelp.textContent = p.kind === 'ok' && Math.abs(p.value - rate) < 0.005
+      ? 'Mortgage News Daily ' + years + '-year fixed average as of ' + today.asOfDisplay +
+        (age >= 4 ? '. This may be out of date.' : '. Not a rate quote.')
+      : 'Your own rate. Not a rate quote.';
+    update();
+  }
+
+  el.rate.addEventListener('input', function () { rateEdited = true; applyTodayRate(); });
+  el.term.addEventListener('change', applyTodayRate);
+
+  fetch('../seller-credit/rates.json?t=' + Date.now())
+    .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+    .then(function (d) {
+      today = d;
+      // A carried rate that is just today's rate still follows the term selector.
+      if (Math.abs(carried.rate - d.rates['30yrFixed']) < 0.005) rateEdited = false;
+      applyTodayRate();
+    })
+    .catch(function () { /* keep the labeled example rate */ });
 })();

@@ -124,7 +124,7 @@
     <p class="rate-note"></p>
     <div class="answer" aria-live="polite" id="b-out"></div>
     <a class="btn" id="b-text">Text Rick &middot; 562-254-1566</a>
-    <p class="more"><a href="home-budget/index.html">See the full breakdown</a></p>
+    <p class="more"><a id="b-more" href="home-budget/index.html">See the full breakdown</a></p>
   </section>
 
   <section id="seller" class="panel" hidden>
@@ -165,6 +165,7 @@
 
   function buyer() {
     var pay = num('b-pay'), down = num('b-down'), rate = num('b-rate'), out = $('b-out');
+    $('b-more').href = 'home-budget/index.html#pay=' + (pay || '') + '&down=' + (down || '') + '&rate=' + (rate || '');
     $('b-text').href = sms("Hi Rick, I used your payment tool and I'd like to check it against a home I'm looking at.");
     if (!(pay > 0 && down > 0 && rate >= 0 && rate <= 30)) { out.textContent = 'Fill in all three numbers.'; return; }
     var r = H.solve({ down: down, rate: rate, years: 30, taxPct: 1.25, insuranceAnnual: 1800, hoaMonthly: 0, pmiPct: 0.5 }, pay);
